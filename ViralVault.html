@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viral Vault - Auto-Generated Comedy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0f0f0f;
+            color: #ffffff;
+        }
+        h1, h2, h3 {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .tweet-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        .tweet-card:hover {
+            transform: translateY(-5px);
+            border-color: #667eea;
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.2);
+        }
+        .pulse-dot {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .marquee {
+            animation: scroll 20s linear infinite;
+        }
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .donate-btn {
+            background: linear-gradient(135deg, #0070ba 0%, #005ea6 100%);
+            transition: all 0.3s ease;
+        }
+        .donate-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 112, 186, 0.4);
+        }
+        .category-pill {
+            transition: all 0.2s ease;
+        }
+        .category-pill:hover {
+            background: rgba(102, 126, 234, 0.3);
+        }
+        .category-pill.active {
+            background: #667eea;
+            color: white;
+        }
+        .glitch {
+            position: relative;
+        }
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .glitch::before {
+            left: 2px;
+            text-shadow: -1px 0 #ff00c1;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim 5s infinite linear alternate-reverse;
+        }
+        .glitch::after {
+            left: -2px;
+            text-shadow: -1px 0 #00fff9;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim2 5s infinite linear alternate-reverse;
+        }
+        @keyframes glitch-anim {
+            0% { clip: rect(31px, 9999px, 94px, 0); }
+            20% { clip: rect(78px, 9999px, 20px, 0); }
+            40% { clip: rect(12px, 9999px, 6px, 0); }
+            60% { clip: rect(65px, 9999px, 89px, 0); }
+            80% { clip: rect(23px, 9999px, 67px, 0); }
+            100% { clip: rect(91px, 9999px, 34px, 0); }
+        }
+        @keyframes glitch-anim2 {
+            0% { clip: rect(65px, 9999px, 99px, 0); }
+            20% { clip: rect(12px, 9999px, 45px, 0); }
+            40% { clip: rect(78px, 9999px, 23px, 0); }
+            60% { clip: rect(34px, 9999px, 12px, 0); }
+            80% { clip: rect(89px, 9999px, 67px, 0); }
+            100% { clip: rect(23px, 9999px, 91px, 0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen overflow-x-hidden">
+
+    <!-- Live Status Bar -->
+    <div class="bg-gradient-to-r from-purple-900 via-blue-900 to-purple-900 py-2 overflow-hidden relative">
+        <div class="marquee whitespace-nowrap flex items-center gap-8 text-sm font-medium text-blue-200">
+            <span class="flex items-center gap-2">
+                <span class="w-2 h-2 bg-green-400 rounded-full pulse-dot"></span>
+                LIVE SCRAPING X API
+            </span>
+            <span>•</span>
+            <span>NEXT UPDATE IN: <span id="countdown">59:59</span></span>
+            <span>•</span>
+            <span>1,247 TWEETS ANALYZED TODAY</span>
+            <span>•</span>
+            <span>TRENDING: #TechHumor #Relatable #Chaos</span>
+            <span>•</span>
+            <span class="flex items-center gap-2">
+                <span class="w-2 h-2 bg-green-400 rounded-full pulse-dot"></span>
+                LIVE SCRAPING X API
+            </span>
+            <span>•</span>
+            <span>NEXT UPDATE IN: <span class="countdown-clone">59:59</span></span>
+            <span>•</span>
+            <span>1,247 TWEETS ANALYZED TODAY</span>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="border-b border-white/10 bg-black/50 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-gradient-to-br from-purple-600 to-blue-600 rounded-xl flex items-center justify-center text-xl font-bold">
+                    V
+                </div>
+                <span class="text-2xl font-bold tracking-tight">Viral<span class="gradient-text">Vault</span></span>
+            </div>
+            <div class="hidden md:flex items-center gap-6 text-sm text-gray-400">
+                <span class="text-white">Auto-Generated</span>
+                <span>•</span>
+                <span>Hourly Updates</span>
+                <span>•</span>
+                <span>Community Curated</span>
+            </div>
+            <a href="https://paypal.me/charlsxtar" target="_blank" class="donate-btn px-6 py-2 rounded-full text-white font-semibold text-sm flex items-center gap-2">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944 3.72a.77.77 0 0 1 .757-.629h6.957c2.474 0 4.446.535 5.586 1.513.886.755 1.307 1.844 1.307 3.225 0 .389-.026.789-.084 1.2a5.64 5.64 0 0 1-.03.192l-.9 5.714a3.574 3.574 0 0 1-1.06 2.03 4.496 4.496 0 0 1-2.9 1.054h-2.13a.77.77 0 0 0-.756.629l-.57 3.62-.026.17a.641.641 0 0 1-.633.739H7.076z"/></svg>
+                Support Project
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative overflow-hidden py-20 px-4">
+        <div class="absolute inset-0 bg-gradient-to-b from-purple-900/20 to-transparent"></div>
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-6 text-sm text-purple-300">
+                <span class="w-2 h-2 bg-purple-500 rounded-full animate-pulse"></span>
+                Last Updated: <span id="last-updated">Just now</span>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight glitch" data-text="The Internet's Funniest Moments">
+                The Internet's <span class="gradient-text">Funniest</span> Moments
+            </h1>
+            <p class="text-xl text-gray-400 mb-8 max-w-2xl mx-auto">
+                Auto-curated hourly from X. Our AI scrapes thousands of tweets to surface the gems that actually make you laugh.
+            </p>
+            
+            <!-- Category Filters -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12">
+                <button class="category-pill active px-6 py-2 rounded-full border border-white/20 text-sm font-medium" onclick="filterTweets('all')">All Time</button>
+                <button class="category-pill px-6 py-2 rounded-full border border-white/20 text-sm font-medium" onclick="filterTweets('tech')">Tech Humor</button>
+                <button class="category-pill px-6 py-2 rounded-full border border-white/20 text-sm font-medium" onclick="filterTweets('relatable')">Relatable</button>
+                <button class="category-pill px-6 py-2 rounded-full border border-white/20 text-sm font-medium" onclick="filterTweets('absurdist')">Absurdist</button>
+                <button class="category-pill px-6 py-2 rounded-full border border-white/20 text-sm font-medium" onclick="filterTweets('dark')">Dark Humor</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Tweets Grid -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+        <div id="tweets-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Tweets injected via JS -->
+        </div>
+
+        <!-- Loading State -->
+        <div id="loading" class="hidden py-20 text-center">
+            <div class="inline-flex items-center gap-3 text-purple-400">
+                <svg class="animate-spin h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                <span>Scraping fresh tweets...</span>
+            </div>
+        </div>
+    </main>
+
+    <!-- Donation Section -->
+    <section class="border-t border-white/10 bg-gradient-to-b from-black to-purple-900/20 py-20 px-4">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">Keep the Laughter Alive</h2>
+            <p class="text-gray-400 mb-8 max-w-xl mx-auto">
+                ViralVault runs on coffee, server costs, and sheer willpower. Your support helps us scrape X hourly without hitting rate limits.
+            </p>
+            
+            <div class="grid md:grid-cols-3 gap-6 mb-12 max-w-3xl mx-auto">
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-6 hover:border-purple-500/50 transition-colors">
+                    <div class="text-3xl mb-2">☕</div>
+                    <div class="font-bold text-lg">$5</div>
+                    <div class="text-sm text-gray-400">Coffee for the dev</div>
+                </div>
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-6 hover:border-purple-500/50 transition-colors relative overflow-hidden">
+                    <div class="absolute inset-0 bg-purple-600/10"></div>
+                    <div class="relative">
+                        <div class="text-3xl mb-2">🚀</div>
+                        <div class="font-bold text-lg">$20</div>
+                        <div class="text-sm text-gray-400">Server boost</div>
+                        <div class="mt-2 text-xs text-purple-400 font-medium">POPULAR</div>
+                    </div>
+                </div>
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-6 hover:border-purple-500/50 transition-colors">
+                    <div class="text-3xl mb-2">👑</div>
+                    <div class="font-bold text-lg">$50</div>
+                    <div class="text-sm text-gray-400">VIP Supporter</div>
+                </div>
+            </div>
+
+            <a href="https://paypal.me/charlsxtar" target="_blank" class="donate-btn inline-flex items-center gap-3 px-8 py-4 rounded-full text-white font-bold text-lg mb-4">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944 3.72a.77.77 0 0 1 .757-.629h6.957c2.474 0 4.446.535 5.586 1.513.886.755 1.307 1.844 1.307 3.225 0 .389-.026.789-.084 1.2a5.64 5.64 0 0 1-.03.192l-.9 5.714a3.574 3.574 0 0 1-1.06 2.03 4.496 4.496 0 0 1-2.9 1.054h-2.13a.77.77 0 0 0-.756.629l-.57 3.62-.026.17a.641.641 0 0 1-.633.739H7.076z"/></svg>
+                Donate via PayPal
+            </a>
+            <p class="text-sm text-gray-500">charlsxtar@gmail.com</p>
+        </div>
+    </section>
+
+    <footer class="border-t border-white/10 py-8 text-center text-gray-500 text-sm">
+        <p>© 2026 ViralVault. Not affiliated with X Corp. Tweets are user-generated content.</p>
+    </footer>
+
+    <script>
+        // Mock database of funny tweets (simulating hourly generation)
+        const tweetDatabase = [
+            {
+                id: 1,
+                content: "My therapist told me I have trouble letting go of the past. I said 'That's ridiculous, when did I say that?'",
+                author: "@dadjokelegend",
+                handle: "dadjokelegend",
+                likes: 45200,
+                retweets: 8900,
+                category: "relatable",
+                time: "2h ago",
+                verified: true
+            },
+            {
+                id: 2,
+                content: "Me: *opens fridge, takes nothing out, closes fridge*<br>Me 30 seconds later: *opens fridge again*<br><br>Maybe the fridge has changed its mind.",
+                author: "@chaoscoordinator",
+                handle: "chaoscoordinator",
+                likes: 89100,
+                retweets: 23100,
+                category: "relatable",
+                time: "4h ago",
+                verified: false
+            },
+            {
+                id: 3,
+                content: "LinkedIn is just Facebook for people who add 'Seasoned Professional' to their bio while eating cereal in pajama pants.",
+                author: "@corporatecynic",
+                handle: "corporatecynic",
+                likes: 123400,
+                retweets: 45600,
+                category: "tech",
+                time: "1h ago",
+                verified: true
+            },
+            {
+                id: 4,
+                content: "AI is going to replace all jobs they said. Meanwhile I'm watching ChatGPT struggle to count the 'r's in 'strawberry' for 20 minutes.",
+                author: "@techsarcasm",
+                handle: "techsarcasm",
+                likes: 67800,
+                retweets: 18900,
+                category: "tech",
+                time: "30m ago",
+                verified: false
+            },
+            {
+                id: 5,
+                content: "Just found out my 'emergency fund' is actually just three different streaming subscriptions and a gym membership I forgot to cancel.",
+                author: "@financialguru",
+                handle: "financialguru",
+                likes: 34200,
+                retweets: 7800,
+                category: "relatable",
+                time: "5h ago",
+                verified: false
+            },
+            {
+                id: 6,
+                content: "Doctor: You need to eat more greens.<br>Me: *eats green M&Ms*<br>Doctor: I meant vegetables.<br>Me: They have a peanut inside, that's practically a legume.",
+                author: "@healthgoth",
+                handle: "healthgoth",
+                likes: 28900,
+                retweets: 5600,
+                category: "absurdist",
+                time: "3h ago",
+                verified: true
+            },
+            {
+                id: 7,
+                content: "My sleep schedule is so messed up even my insomnia has insomnia.",
+                author: "@nightowlprobs",
+                handle: "nightowlprobs",
+                likes: 56700,
+                retweets: 12300,
+                category: "relatable",
+                time: "6h ago",
+                verified: false
+            },
+            {
+                id: 8,
+                content: "The Wi-Fi went out for 5 minutes and I had to rediscover who I was as a person. Turns out I'm someone who stares at walls.",
+                author: "@firstworldprobs",
+                handle: "firstworldprobs",
+                likes: 44500,
+                retweets: 9200,
+                category: "tech",
+                time: "2h ago",
+                verified: false
+            },
+            {
+                id: 9,
+                content: "I don't always drop my phone on my face in bed, but when I do, I make sure it's from maximum height and directly on my nose.",
+                author: "@clumsylife",
+                handle: "clumsylife",
+                likes: 72300,
+                retweets: 15600,
+                category: "relatable",
+                time: "1h ago",
+                verified: true
+            },
+            {
+                id: 10,
+                content: "My anxiety has anxiety and they're both throwing a party in my chest right now. No one RSVP'd but here we are.",
+                author: "@anxiousmemes",
+                handle: "anxiousmemes",
+                likes: 91200,
+                retweets: 34500,
+                category: "dark",
+                time: "4h ago",
+                verified: false
+            },
+            {
+                id: 11,
+                content: "Just saw a guy at the gym doing bicep curls with a shopping basket. Sir, this is Whole Foods.",
+                author: "@gymfails",
+                handle: "gymfails",
+                likes: 23400,
+                retweets: 6700,
+                category: "absurdist",
+                time: "7h ago",
+                verified: false
+            },
+            {
+                id: 12,
+                content: "Adulthood is saying 'I need to get my life together' every Monday and then forgetting about it by Wednesday.",
+                author: "@millennialtruth",
+                handle: "millennialtruth",
+                likes: 156700,
+                retweets: 54300,
+                category: "relatable",
+                time: "30m ago",
+                verified: true
+            }
+        ];
+
+        let currentFilter = 'all';
+        let displayedTweets = [];
+
+        function formatNumber(num) {
+            if (num >= 1000000) return (num/1000000).toFixed(1) + 'M';
+            if (num >= 1000) return (num/1000).toFixed(1) + 'K';
+            return num;
+        }
+
+        function createTweetCard(tweet) {
+            return `
+                <article class="tweet-card rounded-2xl p-6 flex flex-col h-full">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-gray-700 to-gray-900 flex items-center justify-center text-sm font-bold">
+                                ${tweet.author.charAt(1).toUpperCase()}
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-1">
+                                    <span class="font-semibold text-sm">${tweet.author}</span>
+                                    ${tweet.verified ? '<svg class="w-4 h-4 text-blue-400" fill="currentColor" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>' : ''}
+                                </div>
+                                <div class="text-gray-500 text-xs">@${tweet.handle}</div>
+                            </div>
+                        </div>
+                        <span class="text-gray-500 text-xs">${tweet.time}</span>
+                    </div>
+                    
+                    <div class="flex-1 mb-4">
+                        <p class="text-gray-200 leading-relaxed text-sm md:text-base">${tweet.content}</p>
+                    </div>
+                    
+                    <div class="flex items-center justify-between pt-4 border-t border-white/10 text-gray-400 text-sm">
+                        <button class="flex items-center gap-2 hover:text-red-400 transition-colors group" onclick="likeTweet(this)">
+                            <svg class="w-5 h-5 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                            </svg>
+                            <span>${formatNumber(tweet.likes)}</span>
+                        </button>
+                        
+                        <button class="flex items-center gap-2 hover:text-green-400 transition-colors">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path>
+                            </svg>
+                            <span>${formatNumber(tweet.retweets)}</span>
+                        </button>
+                        
+                        <button class="flex items-center gap-2 hover:text-blue-400 transition-colors" onclick="shareTweet('${tweet.content.replace(/'/g, "\\'")}')">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </article>
+            `;
+        }
+
+        function renderTweets() {
+            const container = document.getElementById('tweets-container');
+            const filtered = currentFilter === 'all' 
+                ? tweetDatabase 
+                : tweetDatabase.filter(t => t.category === currentFilter);
+            
+            // Shuffle for "fresh" feel
+            displayedTweets = filtered.sort(() => Math.random() - 0.5);
+            
+            container.innerHTML = displayedTweets.map(t => createTweetCard(t)).join('');
+        }
+
+        function filterTweets(category) {
+            currentFilter = category;
+            
+            // Update UI
+            document.querySelectorAll('.category-pill').forEach(btn => {
+                btn.classList.remove('active');
+                if(btn.textContent.toLowerCase().includes(category) || (category === 'all' && btn.textContent === 'All Time')) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            // Show loading
+            document.getElementById('tweets-container').classList.add('opacity-50');
+            document.getElementById('loading').classList.remove('hidden');
+            
+            setTimeout(() => {
+                renderTweets();
+                document.getElementById('tweets-container').classList.remove('opacity-50');
+                document.getElementById('loading').classList.add('hidden');
+            }, 800);
+        }
+
+        function likeTweet(btn) {
+            const icon = btn.querySelector('svg');
+            const count = btn.querySelector('span');
+            
+            if (btn.classList.contains('text-red-400')) {
+                btn.classList.remove('text-red-400');
+                icon.setAttribute('fill', 'none');
+                count.textContent = formatNumber(parseInt(count.textContent.replace('K', '000')) - 1);
+            } else {
+                btn.classList.add('text-red-400');
+                icon.setAttribute('fill', 'currentColor');
+                // Add particle effect
+                createParticles(btn);
+            }
+        }
+
+        function createParticles(element) {
+            const rect = element.getBoundingClientRect();
+            for (let i = 0; i < 6; i++) {
+                const particle = document.createElement('div');
+                particle.style.position = 'fixed';
+                particle.style.left = rect.left + rect.width/2 + 'px';
+                particle.style.top = rect.top + 'px';
+                particle.style.width = '4px';
+                particle.style.height = '4px';
+                particle.style.background = '#f87171';
+                particle.style.borderRadius = '50%';
+                particle.style.pointerEvents = 'none';
+                particle.style.zIndex = '9999';
+                document.body.appendChild(particle);
+                
+                const angle = (i / 6) * Math.PI * 2;
+                const velocity = 50;
+                const tx = Math.cos(angle) * velocity;
+                const ty = Math.sin(angle) * velocity - 50;
+                
+                particle.animate([
+                    { transform: 'translate(0,0) scale(1)', opacity: 1 },
+                    { transform: `translate(${tx}px, ${ty}px) scale(0)`, opacity: 0 }
+                ], {
+                    duration: 600,
+                    easing: 'cubic-bezier(0, .9, .57, 1)'
+                }).onfinish = () => particle.remove();
+            }
+        }
+
+        function shareTweet(content) {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Check out this tweet from ViralVault',
+                    text: content.replace(/<br>/g, '\n'),
+                    url: window.location.href
+                });
+            } else {
+                navigator.clipboard.writeText(content.replace(/<br>/g, '\n') + '\n\nvia ViralVault');
+                alert('Copied to clipboard!');
+            }
+        }
+
+        // Countdown timer
+        function updateCountdown() {
+            const now = new Date();
+            const nextHour = new Date(now);
+            nextHour.setHours(now.getHours() + 1);
+            nextHour.setMinutes(0);
+            nextHour.setSeconds(0);
+            
+            const diff = nextHour - now;
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            const timeString = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            document.getElementById('countdown').textContent = timeString;
+            document.querySelector('.countdown-clone').textContent = timeString;
+        }
+
+        // Simulate hourly refresh
+        setInterval(() => {
+            updateCountdown();
+            // Every hour, "refresh" tweets
+            if (new Date().getMinutes() === 0 && new Date().getSeconds() === 0) {
+                document.getElementById('last-updated').textContent = 'Just now';
+                renderTweets();
+            }
+        }, 1000);
+
+        // Initial render
+        renderTweets();
+        updateCountdown();
+
+        // Simulate live updates occasionally
+        setInterval(() => {
+            const cards = document.querySelectorAll('.tweet-card');
+            if (cards.length > 0) {
+                const randomCard = cards[Math.floor(Math.random() * cards.length)];
+                const likeBtn = randomCard.querySelector('button');
+                if (likeBtn && !likeBtn.classList.contains('text-red-400')) {
+                    likeBtn.classList.add('animate-pulse');
+                    setTimeout(() => likeBtn.classList.remove('animate-pulse'), 1000);
+                }
+            }
+        }, 15000);
+    </script>
+</body>
+</html>
